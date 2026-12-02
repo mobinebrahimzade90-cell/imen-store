@@ -158,3 +158,39 @@
     font-size:10px;
   }
 }
+
+
+/* Final mobile nav fix: force the four links to occupy the complete header row */
+@media (max-width: 650px) {
+  .site-header .nav-wrap {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: calc(100% - 34px) !important;
+    gap: 7px !important;
+  }
+  .site-header .nav-wrap > .nav-links,
+  .site-header .nav-wrap > .nav-links.open {
+    display: grid !important;
+    grid-column: 1 / -1 !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    justify-self: stretch !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 2px 0 !important;
+    gap: 7px !important;
+    overflow: visible !important;
+  }
+  .site-header .nav-wrap > .nav-links > .nav-link {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    justify-content: center !important;
+    padding: 6px 1px !important;
+    font-size: 10px !important;
+    white-space: nowrap !important;
+  }
+}
