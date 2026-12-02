@@ -331,3 +331,67 @@ body>.footer,.footer{flex-shrink:0;background:var(--footer-bg)!important;color:#
   .site-header .nav-link{background:rgba(255,255,255,.11)!important;color:#EAF1FA!important}
   .site-header .nav-link.active{background:#fff!important;color:var(--primary)!important}
 }
+
+
+/* IMEN full-page palette pass — all sections, every page */
+:root{
+  color-scheme:light;
+  --primary:#0B1F3A;--primary-light:#16345C;--accent:#E63946;
+  --accent-hover:#C92D3A;--secondary:#1D8FE1;--success:#2BB673;
+  --warning:#F4A62A;--bg:#F5F7FA;--surface:#FFFFFF;
+  --text:#1A2433;--text-muted:#6B7A90;--border:#E1E6EE;
+  --footer-bg:#07142A;--ink:var(--text);--muted:var(--text-muted);
+  --red:var(--accent);--orange:var(--secondary);--paper:var(--bg);
+  --line:var(--border);--white:var(--surface);
+}
+html,body{background:var(--bg)!important;color:var(--text)!important}
+body{min-height:100vh}
+main{background:var(--bg)}
+.hero{background:linear-gradient(125deg,var(--primary),var(--primary-light))!important}
+.hero-glow{background:#1D8FE12b!important}
+.eyebrow,.eyebrow-line{color:var(--secondary)}
+.eyebrow-line{background:var(--secondary)}
+.hero h1 em,.section-heading h2 em,.contact-copy h2 em{color:var(--accent)!important}
+.btn-primary,.submit-btn{background:var(--accent)!important;color:#fff!important}
+.btn-primary:hover,.submit-btn:hover{background:var(--accent-hover)!important}
+.text-link span,.hero-points b,.art-caption b,.tag-icon,.adv-icon{color:var(--secondary)!important}
+.ring-two{border-color:#1D8FE166!important}
+.status-strip{background:var(--surface)!important;border-color:var(--border)!important}
+.status-inner,.section-heading>p,.advantage p,.brand-placeholder p{color:var(--text-muted)!important}
+.section.categories{background:var(--bg)!important}
+.category-red{background:var(--accent)!important;color:#fff!important}
+.category-dark{background:var(--primary)!important;color:#fff!important}
+.category-light{background:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important}
+.category-card{border-color:var(--border)}
+.advantages{background:#EAF0F7!important}
+.advantage{background:var(--surface)!important;border-color:var(--border)!important}
+.advantage:hover{border-color:#9BCDF0!important;box-shadow:0 15px 35px #0B1F3A12!important}
+.contact-section{
+  background:linear-gradient(125deg,var(--primary),var(--primary-light))!important;
+  color:#fff!important;
+}
+.contact-copy h2,.contact-copy .eyebrow{color:#fff!important}
+.contact-copy h2 em{color:#F06A74!important}
+.contact-copy>p{color:#D2DCE9!important}
+.contact-details a{color:#fff!important}
+.contact-details small{color:#B8C7D9!important}
+.contact-details b{color:#fff!important}
+.detail-icon{background:rgba(255,255,255,.12)!important;color:#70BFFF!important;border:1px solid rgba(255,255,255,.16)}
+.contact-form{background:var(--surface)!important;color:var(--text)!important;border:1px solid var(--border)!important;box-shadow:0 22px 60px #06152b40!important}
+.contact-form label{color:var(--text)!important}
+.contact-form input,.contact-form textarea{background:#F5F7FA!important;border-color:var(--border)!important;color:var(--text)!important}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:#8794A7!important}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--secondary)!important;background:#fff!important;box-shadow:0 0 0 3px #1D8FE11c}
+.form-kicker,.form-mark{color:var(--accent)!important}
+.form-feedback{color:#218A59!important}
+.form-feedback.error{color:var(--accent)!important}
+.brand-placeholder{background:var(--surface)!important;border-color:var(--border)!important}
+.brand-placeholder-mark{background:#EAF3FC!important;color:var(--secondary)!important}
+.brand-placeholder h3{color:var(--text)!important}
+.footer{background:var(--footer-bg)!important;color:#fff!important}
+.footer-brand small,.footer-inner>p,.copyright{color:#A8B5C7!important}
+.footer-phone{color:#fff!important}
+@media(max-width:650px){
+ .contact-section{background:linear-gradient(155deg,var(--primary),var(--primary-light))!important}
+ .contact-form{width:100%;background:#fff!important}
+}
