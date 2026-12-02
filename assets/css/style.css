@@ -395,3 +395,68 @@ main{background:var(--bg)}
  .contact-section{background:linear-gradient(155deg,var(--primary),var(--primary-light))!important}
  .contact-form{width:100%;background:#fff!important}
 }
+
+
+/* Home hero: replace the shield panel and floating label with three aligned feature cards */
+.hero-art{isolation:isolate}
+.hero-feature-cards{
+  position:relative;
+  z-index:3;
+  width:min(100%,520px);
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  direction:rtl;
+}
+.hero-feature-card{
+  min-height:156px;
+  padding:22px 15px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  gap:8px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:17px;
+  background:linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,.07));
+  box-shadow:0 18px 45px rgba(0,0,0,.18);
+  backdrop-filter:blur(12px);
+  color:#fff;
+}
+.hero-feature-card>b{
+  color:#70BFFF;
+  font-size:29px;
+  line-height:1;
+  font-weight:700;
+  letter-spacing:1px;
+  direction:ltr;
+}
+.hero-feature-card>span{
+  color:#fff;
+  font-size:13px;
+  font-weight:800;
+  line-height:1.7;
+}
+.hero-feature-card>small{
+  color:#C5D0DF;
+  font-size:10px;
+  line-height:1.8;
+}
+@media(max-width:850px){
+  .hero-feature-cards{gap:8px}
+  .hero-feature-card{min-height:145px;padding:17px 11px}
+  .hero-feature-card>b{font-size:25px}
+  .hero-feature-card>span{font-size:11px}
+  .hero-feature-card>small{font-size:9px}
+}
+@media(max-width:650px){
+  .hero-art{height:250px;transform:none;margin:0}
+  .hero-feature-cards{width:100%;gap:7px}
+  .hero-feature-card{min-height:132px;padding:13px 9px;border-radius:13px;gap:7px}
+  .hero-feature-card>b{font-size:22px}
+  .hero-feature-card>span{font-size:10px}
+  .hero-feature-card>small{font-size:8px}
+  .art-ring.ring-one{width:300px;height:300px}
+  .art-ring.ring-two{width:250px;height:250px}
+  .art-index{bottom:-2px;left:2px}
+}
