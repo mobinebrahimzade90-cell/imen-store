@@ -1016,3 +1016,28 @@ main{background:var(--bg)}
   .hero-feature-card>span{font-size:10px!important;line-height:1.5!important}
   .hero-feature-card>small{font-size:8px!important;line-height:1.4!important}
 }
+
+
+/* Compact feature cards: reduce unused horizontal space */
+.hero-feature-card:nth-child(1){
+  width:184px!important;
+  padding-inline:15px!important;
+}
+.hero-feature-card:nth-child(2){
+  width:198px!important;
+  padding-inline:15px!important;
+}
+.hero-feature-card:nth-child(3){
+  width:176px!important;
+  padding-inline:15px!important;
+}
+@media(max-width:850px) and (min-width:651px){
+  .hero-feature-card:nth-child(1){width:168px!important}
+  .hero-feature-card:nth-child(2){width:180px!important}
+  .hero-feature-card:nth-child(3){width:160px!important}
+}
+@media(max-width:650px){
+  .hero-feature-card:nth-child(1){width:47%!important}
+  .hero-feature-card:nth-child(2){width:51%!important}
+  .hero-feature-card:nth-child(3){width:45%!important}
+}
