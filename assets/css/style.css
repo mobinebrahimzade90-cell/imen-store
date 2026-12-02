@@ -100,3 +100,61 @@
  .nav-link{padding-inline:9px;font-size:10px}
  .nav-cta{padding:10px 11px;font-size:10px}
 }
+
+
+/* Navigation: distribute the existing labels across the full available header width */
+@media (min-width:651px){
+  .nav-wrap{display:flex;justify-content:space-between;gap:clamp(12px,1.8vw,24px)}
+  .brand{flex:0 0 auto}
+  .nav-links{
+    flex:1 1 0;
+    width:auto;
+    max-width:none;
+    min-width:0;
+    margin:0;
+    padding-inline:clamp(10px,1.6vw,22px);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:0;
+  }
+  .nav-link{
+    flex:1 1 0;
+    min-width:0;
+    text-align:center;
+    justify-content:center;
+    white-space:nowrap;
+    padding-inline:8px;
+  }
+  .nav-cta{flex:0 0 auto;margin:0}
+}
+@media (min-width:651px) and (max-width:850px){
+  .nav-wrap{gap:10px}
+  .nav-links{padding-inline:6px}
+  .nav-link{padding-inline:4px;font-size:10px}
+  .nav-cta{padding:10px 9px;font-size:10px}
+}
+@media (max-width:650px){
+  .nav-wrap{display:grid;grid-template-columns:1fr;grid-template-rows:auto auto;gap:6px}
+  .nav-links,.nav-links.open{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    width:100%;
+    max-width:none;
+    margin:0;
+    padding:2px 0;
+    gap:5px;
+    justify-content:stretch;
+    align-items:center;
+    overflow:visible;
+  }
+  .nav-link{
+    width:100%;
+    min-width:0;
+    padding:6px 2px;
+    justify-content:center;
+    text-align:center;
+    white-space:nowrap;
+    font-size:10px;
+  }
+}
