@@ -460,3 +460,72 @@ main{background:var(--bg)}
   .art-ring.ring-two{width:250px;height:250px}
   .art-index{bottom:-2px;left:2px}
 }
+
+
+/* Hero feature cards — intentionally staggered and slightly overlapping */
+.hero-art{height:460px}
+.hero-feature-cards{
+  width:min(100%,560px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:0;
+  padding:18px 4px 28px;
+}
+.hero-feature-card{
+  position:relative;
+  flex:1 1 0;
+  min-width:0;
+  min-height:174px;
+  margin-inline:-9px;
+  padding:20px 14px;
+  border-radius:17px;
+  transform-origin:center;
+  box-shadow:0 24px 48px rgba(0,0,0,.26);
+}
+.hero-feature-card:nth-child(1){
+  z-index:1;
+  transform:translateY(17px) rotate(-5deg);
+  background:linear-gradient(150deg,#16345C,#0B1F3A);
+}
+.hero-feature-card:nth-child(2){
+  z-index:3;
+  min-height:196px;
+  transform:translateY(-13px) rotate(2deg);
+  background:linear-gradient(150deg,#234b78,#102b4b);
+  border-color:rgba(112,191,255,.42);
+  box-shadow:0 28px 58px rgba(0,0,0,.34);
+}
+.hero-feature-card:nth-child(3){
+  z-index:2;
+  transform:translateY(22px) rotate(5deg);
+  background:linear-gradient(150deg,#26394f,#101f32);
+}
+.hero-feature-card>b{font-size:30px}
+.hero-feature-card>span{font-size:13px}
+.hero-feature-card>small{font-size:10px}
+@media(max-width:850px){
+  .hero-art{height:400px}
+  .hero-feature-card{min-height:155px;padding:15px 10px;margin-inline:-8px}
+  .hero-feature-card:nth-child(2){min-height:176px}
+}
+@media(max-width:650px){
+  .hero-art{height:240px;margin:0;transform:none}
+  .hero-feature-cards{width:100%;padding:12px 2px 20px;gap:0}
+  .hero-feature-card{
+    min-height:122px;
+    padding:11px 8px;
+    margin-inline:-6px;
+    border-radius:12px;
+    gap:6px;
+  }
+  .hero-feature-card:nth-child(2){min-height:142px}
+  .hero-feature-card>b{font-size:20px}
+  .hero-feature-card>span{font-size:9px;line-height:1.6}
+  .hero-feature-card>small{font-size:7px;line-height:1.6}
+  .hero-feature-card:nth-child(1){transform:translateY(10px) rotate(-4deg)}
+  .hero-feature-card:nth-child(2){transform:translateY(-8px) rotate(1deg)}
+  .hero-feature-card:nth-child(3){transform:translateY(13px) rotate(4deg)}
+  .art-ring.ring-one{width:290px;height:290px}
+  .art-ring.ring-two{width:235px;height:235px}
+}
