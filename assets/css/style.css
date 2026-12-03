@@ -1700,3 +1700,26 @@ body.shop-modal-open{overflow:hidden}
   .shop-page .shop-toolbar{justify-content:center}
   .shop-page .shop-search{width:100%;max-width:100%;flex:1 1 100%}
 }
+
+
+/* Dark navy text selection and remove unwanted blue browser focus frames */
+::selection{background:#173653;color:#fff}
+::-moz-selection{background:#173653;color:#fff}
+button,a,[role="button"],input,textarea,select{
+  -webkit-tap-highlight-color:transparent;
+}
+button:focus,button:focus-visible,
+a:focus,a:focus-visible,
+[role="button"]:focus,[role="button"]:focus-visible{
+  outline:none!important;
+  box-shadow:none!important;
+}
+.shop-page .brand-filter:focus,
+.shop-page .brand-filter:focus-visible,
+.shop-page .filter-clear:focus,
+.shop-page .filter-clear:focus-visible,
+.shop-page .mini-action:focus,
+.shop-page .mini-action:focus-visible{
+  outline:none!important;
+  box-shadow:none!important;
+}
