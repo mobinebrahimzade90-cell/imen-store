@@ -1691,3 +1691,12 @@ body.shop-modal-open{overflow:hidden}
  .shop-page .brand-filter-wrap .brand-filters{height:42px;gap:7px!important}
  .shop-page .brand-filter-wrap .brand-filter{flex:0 0 auto!important}
 }
+
+
+/* Center the shop search field after removing the product count */
+.shop-page .shop-toolbar{display:flex;justify-content:center;align-items:center;width:100%}
+.shop-page .shop-search{width:min(760px,100%);max-width:760px;flex:0 1 760px;margin-inline:auto}
+@media(max-width:680px){
+  .shop-page .shop-toolbar{justify-content:center}
+  .shop-page .shop-search{width:100%;max-width:100%;flex:1 1 100%}
+}
