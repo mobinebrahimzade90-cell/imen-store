@@ -1352,3 +1352,16 @@ main{background:var(--bg)}
 @media(prefers-reduced-motion:reduce){
   .brand-card,.brand-card-link,.brand-card-link span{transition:none!important}
 }
+
+
+/* BRANDS FOOTER — clear separation from the page background */
+.brands-page-body .footer{
+  position:relative;
+  background:linear-gradient(115deg,#1a2a42 0%,#142238 55%,#18283e 100%)!important;
+  border-top:1px solid rgba(151,184,220,.24)!important;
+  box-shadow:0 -16px 42px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035)!important;
+}
+.brands-page-body .footer-inner{padding-top:5px;padding-bottom:5px}
+.brands-page-body .footer-inner>p{color:#b4c1d2!important}
+.brands-page-body .footer-phone{color:#f7f9fc!important}
+.brands-page-body .copyright{color:#93a3b8!important}
