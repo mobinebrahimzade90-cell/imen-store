@@ -1561,3 +1561,42 @@ body.shop-modal-open{overflow:hidden}
  .shop-page .shop-hero-stats{margin-top:9px;gap:12px}
  .shop-page .shop-hero-stats b{font-size:15px}
 }
+
+
+/* Align hero statistics and make brand filters quieter and more compact */
+.shop-page .shop-hero-stats{
+ display:flex;align-items:stretch;justify-content:flex-start;gap:22px;
+}
+.shop-page .shop-hero-stats span{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:1px;min-width:64px;text-align:center;line-height:1.55;
+}
+.shop-page .shop-hero-stats b{
+ display:block;width:100%;text-align:center;line-height:1.25;
+ font-variant-numeric:tabular-nums;
+}
+.shop-page .brand-filter-wrap{
+ padding:12px 16px;margin-bottom:22px;border-radius:15px;
+}
+.shop-page .filter-heading{align-items:center;gap:12px;margin-bottom:9px}
+.shop-page .filter-heading b{font-size:12px;font-weight:700}
+.shop-page .filter-heading small{display:none}
+.shop-page .filter-clear{font-size:10px;padding:5px 10px;border-radius:8px}
+.shop-page .brand-filters{display:flex;flex-wrap:wrap;gap:6px}
+.shop-page .brand-filter{
+ display:inline-flex;align-items:center;gap:6px;padding:5px 9px;
+ min-height:32px;border-radius:9px;font-size:10px;line-height:1.4;
+}
+.shop-page .brand-filter i{width:17px;height:17px;flex:0 0 17px}
+@media(max-width:650px){
+ .shop-page .shop-hero-stats{justify-content:center;gap:24px;margin-top:10px}
+ .shop-page .shop-hero-stats span{min-width:58px;font-size:9px}
+ .shop-page .shop-hero-stats b{font-size:16px}
+ .shop-page .brand-filter-wrap{padding:10px 11px;margin-bottom:19px;border-radius:12px}
+ .shop-page .filter-heading{margin-bottom:7px}
+ .shop-page .filter-heading b{font-size:10px}
+ .shop-page .filter-clear{font-size:9px;padding:4px 8px}
+ .shop-page .brand-filters{gap:5px}
+ .shop-page .brand-filter{min-height:29px;padding:4px 7px;font-size:9px;gap:4px}
+ .shop-page .brand-filter i{width:15px;height:15px;flex-basis:15px}
+}
