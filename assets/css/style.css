@@ -1653,3 +1653,41 @@ body.shop-modal-open{overflow:hidden}
   .shop-page .brand-filter-wrap .brand-filters{gap:7px;padding-bottom:8px}
   .shop-page .brand-filter-wrap .brand-filter{flex:0 0 auto}
 }
+
+/* FINAL: keep every brand chip on one clipped, horizontally scrollable track */
+.shop-page .brand-filter-wrap{display:block!important;min-width:0!important;max-width:100%;overflow:hidden!important}
+.shop-page .brand-filter-wrap .brand-filters{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  justify-content:flex-start!important;
+  align-items:center!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:46px;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  white-space:nowrap!important;
+  direction:rtl!important;
+  gap:8px!important;
+  padding:2px 1px 5px!important;
+  scrollbar-width:none!important;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-x;
+  overscroll-behavior-x:contain;
+}
+.shop-page .brand-filter-wrap .brand-filters::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+.shop-page .brand-filter-wrap .brand-filter{
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  width:max-content!important;
+  max-width:none!important;
+  white-space:nowrap!important;
+  margin:0!important;
+}
+@media(max-width:680px){
+ .shop-page .brand-filter-wrap{padding:16px 13px!important}
+ .shop-page .brand-filter-wrap .brand-filters{height:42px;gap:7px!important}
+ .shop-page .brand-filter-wrap .brand-filter{flex:0 0 auto!important}
+}
