@@ -1723,3 +1723,68 @@ a:focus,a:focus-visible,
   outline:none!important;
   box-shadow:none!important;
 }
+
+
+/* لایه بهینه‌سازی یکپارچه رابط کاربری */
+:root{
+ --ui-navy:#0b1f3a;
+ --ui-navy-soft:#173653;
+ --ui-accent:#e74732;
+ --ui-radius-card:17px;
+ --ui-shadow-soft:0 8px 22px rgba(11,31,58,.07),0 2px 6px rgba(11,31,58,.04);
+ --ui-shadow-hover:0 14px 30px rgba(11,31,58,.12),0 4px 10px rgba(11,31,58,.06);
+ --ui-motion-fast:180ms;
+ --ui-motion:220ms;
+ --ui-ease:cubic-bezier(.2,.7,.25,1);
+ --ui-focus:#173653;
+}
+.nav-links{position:relative;isolation:isolate}
+.nav-link{position:relative;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.nav-indicator{
+ position:absolute;z-index:0;right:0;bottom:0;width:1px;height:2px;border-radius:2px;
+ background:var(--ui-accent);opacity:0;pointer-events:none;transform-origin:right center;
+ transform:translate3d(calc(var(--indicator-x,0px) * -1),0,0) scaleX(var(--indicator-width,0));
+ transition:transform var(--ui-motion) var(--ui-ease),opacity var(--ui-motion) ease;
+ will-change:transform,opacity;
+}
+.nav-link{z-index:1}
+.nav-link:focus-visible{outline:2px solid var(--ui-focus);outline-offset:3px;border-radius:8px}
+@keyframes ime-page-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+body>main{animation:ime-page-enter 220ms var(--ui-ease) both}
+.category-card,.advantage,.brand-card,.product-card{
+ position:relative;isolation:isolate;
+ transition:transform var(--ui-motion) var(--ui-ease),border-color var(--ui-motion) ease;
+}
+.category-card::after,.advantage::after,.brand-card::after,.product-card::after{
+ content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+ box-shadow:var(--ui-shadow-hover);opacity:0;pointer-events:none;transition:opacity var(--ui-motion) ease;
+}
+.product-card{box-shadow:none}
+@media(hover:hover) and (pointer:fine){
+ .category-card:hover,.advantage:hover,.brand-card:hover,.product-card:hover{transform:translateY(-3px)}
+ .category-card:hover::after,.advantage:hover::after,.brand-card:hover::after,.product-card:hover::after{opacity:1}
+}
+.category-card:active,.advantage:active,.brand-card:active,.product-card:active{transform:translateY(-1px) scale(.997)}
+.category-card:focus-within,.advantage:focus-within,.brand-card:focus-within,.product-card:focus-within{
+ outline:2px solid color-mix(in srgb,var(--ui-focus) 45%,transparent);outline-offset:3px;
+}
+@media(hover:none){
+ .category-card:hover,.advantage:hover,.brand-card:hover,.product-card:hover{transform:none}
+ .category-card:active::after,.advantage:active::after,.brand-card:active::after,.product-card:active::after{opacity:.8}
+}
+.nav-link,.filter-clear,.brand-filter,.mini-action,.cart-qty button,#galleryNext,#galleryPrev,.gallery-dots button{min-height:44px}
+.brand-filter{padding-inline:12px}
+.filter-clear{padding-inline:12px}
+.product-card,.brand-card,.advantage,.category-card{backface-visibility:hidden}
+.shop-search input{min-height:44px}
+.shop-page .brand-filters{overscroll-behavior-inline:contain}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ body>main{animation:none!important}
+ .nav-indicator,.nav-link,.category-card,.advantage,.brand-card,.product-card,
+ .category-card::after,.advantage::after,.brand-card::after,.product-card::after,.product-visual img{
+  transition:none!important;animation:none!important
+ }
+ .category-card:hover,.advantage:hover,.brand-card:hover,.product-card:hover,
+ .category-card:active,.advantage:active,.brand-card:active,.product-card:active{transform:none!important}
+}
