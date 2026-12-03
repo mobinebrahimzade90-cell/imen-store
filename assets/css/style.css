@@ -1788,3 +1788,7 @@ body>main{animation:ime-page-enter 220ms var(--ui-ease) both}
  .category-card:hover,.advantage:hover,.brand-card:hover,.product-card:hover,
  .category-card:active,.advantage:active,.brand-card:active,.product-card:active{transform:none!important}
 }
+
+/* ارتفاع کافی برای هدف لمسی فیلترهای افقی */
+.shop-page .brand-filter-wrap .brand-filters{height:50px!important}
+@media(max-width:680px){.shop-page .brand-filter-wrap .brand-filters{height:50px!important}}
