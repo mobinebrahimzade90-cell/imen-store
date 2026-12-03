@@ -1,5 +1,34 @@
+/* نشانگر منوی اصلی؛ اندازه‌گیری و نوشتن در یک فریم */
 const nav=document.querySelector('.nav-links');
-nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.querySelectorAll('a').forEach(link=>link.classList.remove('active'));a.classList.add('active')}));
+if(nav){
+ const indicator=document.createElement('span');
+ indicator.className='nav-indicator';
+ indicator.setAttribute('aria-hidden','true');
+ nav.append(indicator);
+ let indicatorFrame=0;
+ const updateIndicator=()=>{
+  const active=nav.querySelector('.nav-link.active');
+  if(!active){indicator.style.opacity='0';return;}
+  const navRect=nav.getBoundingClientRect();
+  const linkRect=active.getBoundingClientRect();
+  indicator.style.setProperty('--indicator-x',Math.max(0,navRect.right-linkRect.right)+'px');
+  indicator.style.setProperty('--indicator-width',String(linkRect.width));
+  indicator.style.opacity='1';
+ };
+ const scheduleIndicator=()=>{
+  if(indicatorFrame)return;
+  indicatorFrame=requestAnimationFrame(()=>{indicatorFrame=0;updateIndicator();});
+ };
+ scheduleIndicator();
+ window.addEventListener('resize',scheduleIndicator,{passive:true});
+ nav.addEventListener('click',event=>{
+  const link=event.target.closest('.nav-link');
+  if(!link||!nav.contains(link))return;
+  nav.querySelector('.nav-link.active')?.classList.remove('active');
+  link.classList.add('active');
+  scheduleIndicator();
+ });
+}
 const form=document.getElementById('contactForm');const feedback=document.getElementById('formFeedback');form?.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const data=new FormData(form);const name=String(data.get('name')).trim();const phone=String(data.get('phone')).trim();const message=String(data.get('message')).trim();const subject=encodeURIComponent('درخواست مشاوره از وب‌سایت ایمن');const body=encodeURIComponent('نام: '+name+'\nشماره تماس: '+phone+'\nپیام: '+message);feedback.className='form-feedback';feedback.textContent='در حال آماده‌سازی پیام شما…';window.location.href='mailto:imenstore083@gmail.com?subject='+subject+'&body='+body;setTimeout(()=>{feedback.textContent='برنامه ایمیل شما برای ارسال پیام باز شد. در صورت باز نشدن، مستقیماً با ایمیل یا شماره تماس سایت ارتباط بگیرید.';form.reset()},700)});
 
 /* IMEN STORE — searchable demo catalog, product viewer, wishlist and cart */
@@ -60,13 +89,13 @@ const filterBox=document.getElementById('brandFilters'),search=document.getEleme
 filterBox.innerHTML='<button class="brand-filter active" data-brand="all" type="button">همه برندها <span>۱۶</span></button>'+brands.map(b=>'<button class="brand-filter" data-brand="'+b.id+'" type="button"><i style="--filter-color:'+b.color+'">'+b.mark+'</i>'+b.name+'</button>').join('');
 function render(){
  const list=products.filter(p=>(activeBrand==='all'||p.brandId===activeBrand)&&(!query||(p.name+' '+p.category+' '+brands.find(b=>b.id===p.brandId).name).toLowerCase().includes(query)));
- grid.innerHTML=list.map(p=>{const b=brands.find(x=>x.id===p.brandId),isWish=wishlist.includes(p.id);return '<article class="product-card" data-product="'+p.id+'" style="--product-accent:'+b.color+'"><button class="product-open" data-open-product="'+p.id+'" type="button" aria-label="مشاهده '+esc(p.name)+'"><span class="product-visual"><img src="'+productSvg(p)+'" alt="تصویر شماتیک '+esc(p.name)+'"><span class="product-brand-chip">'+b.name+'</span><span class="product-quick">مشاهده جزئیات <b>↙</b></span></span><span class="product-card-info"><small>'+esc(p.category)+'</small><strong>'+esc(p.name)+'</strong><span class="product-card-price">'+money(p.price)+'</span></span></button><div class="product-card-actions"><button type="button" class="mini-action wish-toggle '+(isWish?'selected':'')+'" data-wish="'+p.id+'" aria-label="افزودن به علاقه‌مندی">♡</button><button type="button" class="mini-action cart-toggle" data-cart="'+p.id+'">افزودن به سبد <span>＋</span></button></div></article>'}).join('');
+ grid.innerHTML=list.map(p=>{const b=brands.find(x=>x.id===p.brandId),isWish=wishlist.includes(p.id);return '<article class="product-card" data-product="'+p.id+'" style="--product-accent:'+b.color+'"><button class="product-open" data-open-product="'+p.id+'" type="button" aria-label="مشاهده '+esc(p.name)+'"><span class="product-visual"><img loading="lazy" decoding="async" src="'+productSvg(p)+'" alt="تصویر شماتیک '+esc(p.name)+'"><span class="product-brand-chip">'+b.name+'</span><span class="product-quick">مشاهده جزئیات <b>↙</b></span></span><span class="product-card-info"><small>'+esc(p.category)+'</small><strong>'+esc(p.name)+'</strong><span class="product-card-price">'+money(p.price)+'</span></span></button><div class="product-card-actions"><button type="button" class="mini-action wish-toggle '+(isWish?'selected':'')+'" data-wish="'+p.id+'" aria-label="افزودن به علاقه‌مندی">♡</button><button type="button" class="mini-action cart-toggle" data-cart="'+p.id+'">افزودن به سبد <span>＋</span></button></div></article>'}).join('');
  if(count)count.textContent=faNum(list.length)+' محصول';empty.hidden=!!list.length;
 }
 function persist(){localStorage.setItem('imenDemoCart',JSON.stringify(cart));localStorage.setItem('imenDemoWish',JSON.stringify(wishlist));}
 function updateCart(){
  document.getElementById('cartCount').textContent=faNum(cart.reduce((s,x)=>s+x.qty,0));
- const items=document.getElementById('cartItems');items.innerHTML=cart.length?cart.map(x=>{const p=products.find(z=>z.id===x.id);return '<div class="cart-item"><img src="'+productSvg(p)+'" alt=""><div><b>'+esc(p.name)+'</b><small>'+esc(brands.find(b=>b.id===p.brandId).name)+'</small><strong>'+money(p.price)+'</strong><div class="cart-qty"><button data-qty="'+p.id+'" data-delta="-1">−</button><span>'+faNum(x.qty)+'</span><button data-qty="'+p.id+'" data-delta="1">+</button><button class="cart-remove" data-remove="'+p.id+'">حذف</button></div></div></div>'}).join(''):'<div class="cart-empty">سبد خریدت هنوز خالی است.<br><small>از بین محصولات نمونه، موردی را اضافه کن.</small></div>';
+ const items=document.getElementById('cartItems');items.innerHTML=cart.length?cart.map(x=>{const p=products.find(z=>z.id===x.id);return '<div class="cart-item"><img loading="lazy" decoding="async" src="'+productSvg(p)+'" alt=""><div><b>'+esc(p.name)+'</b><small>'+esc(brands.find(b=>b.id===p.brandId).name)+'</small><strong>'+money(p.price)+'</strong><div class="cart-qty"><button data-qty="'+p.id+'" data-delta="-1">−</button><span>'+faNum(x.qty)+'</span><button data-qty="'+p.id+'" data-delta="1">+</button><button class="cart-remove" data-remove="'+p.id+'">حذف</button></div></div></div>'}).join(''):'<div class="cart-empty">سبد خریدت هنوز خالی است.<br><small>از بین محصولات نمونه، موردی را اضافه کن.</small></div>';
  const total=cart.reduce((s,x)=>s+(products.find(p=>p.id===x.id)?.price||0)*x.qty,0);
  document.getElementById('cartTotal').textContent=money(total);
 }
@@ -74,11 +103,19 @@ function addCart(id){const x=cart.find(x=>x.id===id);if(x)x.qty++;else cart.push
 function toggleWish(id){wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];persist();render();if(activeProduct?.id===id)document.getElementById('modalAddWish').classList.toggle('selected',wishlist.includes(id));}
 const modal=document.getElementById('productModal');
 function openProduct(id){activeProduct=products.find(p=>p.id===id);slide=0;const b=brands.find(x=>x.id===activeProduct.brandId);document.getElementById('modalBrand').textContent=b.name+' • '+activeProduct.category;document.getElementById('modalProductTitle').textContent=activeProduct.name;document.getElementById('modalDescription').textContent=activeProduct.description;document.getElementById('modalSpecs').innerHTML=activeProduct.specs.map(s=>'<span>'+esc(s)+'</span>').join('');document.getElementById('modalPrice').textContent=money(activeProduct.price);document.getElementById('modalAddWish').classList.toggle('selected',wishlist.includes(id));document.getElementById('modalAddWish').textContent=wishlist.includes(id)?'♥ ذخیره شده':'♡ علاقه‌مندی';document.getElementById('modalAddCart').onclick=()=>addCart(id);modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('shop-modal-open');renderGallery();}
-function renderGallery(){document.getElementById('modalMainImage').innerHTML='<img src="'+productSvg(activeProduct,slide)+'" alt="نمای '+(slide+1)+' از '+esc(activeProduct.name)+'">';document.getElementById('galleryDots').innerHTML=[0,1,2].map(i=>'<button type="button" data-slide="'+i+'" class="'+(i===slide?'active':'')+'" aria-label="تصویر '+(i+1)+'"></button>').join('');}
+function renderGallery(){document.getElementById('modalMainImage').innerHTML='<img decoding="async" src="'+productSvg(activeProduct,slide)+'" alt="نمای '+(slide+1)+' از '+esc(activeProduct.name)+'">';document.getElementById('galleryDots').innerHTML=[0,1,2].map(i=>'<button type="button" data-slide="'+i+'" class="'+(i===slide?'active':'')+'" aria-label="تصویر '+(i+1)+'"></button>').join('');}
 function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('shop-modal-open');}
 function openCart(){document.getElementById('cartDrawer').classList.add('open');document.getElementById('cartDrawer').setAttribute('aria-hidden','false');document.body.classList.add('shop-modal-open');}
 function closeCart(){document.getElementById('cartDrawer').classList.remove('open');document.getElementById('cartDrawer').setAttribute('aria-hidden','true');document.body.classList.remove('shop-modal-open');}
-search.addEventListener('input',()=>{query=search.value.trim().toLowerCase();render();});
+let searchFrame=0;
+search.addEventListener('input',()=>{
+ if(searchFrame)cancelAnimationFrame(searchFrame);
+ searchFrame=requestAnimationFrame(()=>{
+  query=search.value.trim().toLowerCase();
+  render();
+  searchFrame=0;
+ });
+});
 filterBox.addEventListener('click',e=>{const b=e.target.closest('[data-brand]');if(!b)return;activeBrand=b.dataset.brand;filterBox.querySelectorAll('.brand-filter').forEach(x=>x.classList.toggle('active',x===b));render();});
 document.getElementById('clearBrandFilter').addEventListener('click',()=>{activeBrand='all';query='';search.value='';filterBox.querySelectorAll('.brand-filter').forEach(x=>x.classList.toggle('active',x.dataset.brand==='all'));render();});
 grid.addEventListener('click',e=>{const open=e.target.closest('[data-open-product]');const wish=e.target.closest('[data-wish]');const add=e.target.closest('[data-cart]');if(open){openProduct(open.dataset.openProduct);return;}if(wish){toggleWish(wish.dataset.wish);return;}if(add){addCart(add.dataset.cart);add.classList.add('added');add.textContent='اضافه شد ✓';setTimeout(()=>{if(add.isConnected){add.classList.remove('added');add.innerHTML='افزودن به سبد <span>＋</span>'}},1200);}});
