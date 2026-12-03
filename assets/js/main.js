@@ -61,7 +61,7 @@ filterBox.innerHTML='<button class="brand-filter active" data-brand="all" type="
 function render(){
  const list=products.filter(p=>(activeBrand==='all'||p.brandId===activeBrand)&&(!query||(p.name+' '+p.category+' '+brands.find(b=>b.id===p.brandId).name).toLowerCase().includes(query)));
  grid.innerHTML=list.map(p=>{const b=brands.find(x=>x.id===p.brandId),isWish=wishlist.includes(p.id);return '<article class="product-card" data-product="'+p.id+'" style="--product-accent:'+b.color+'"><button class="product-open" data-open-product="'+p.id+'" type="button" aria-label="مشاهده '+esc(p.name)+'"><span class="product-visual"><img src="'+productSvg(p)+'" alt="تصویر شماتیک '+esc(p.name)+'"><span class="product-brand-chip">'+b.name+'</span><span class="product-quick">مشاهده جزئیات <b>↙</b></span></span><span class="product-card-info"><small>'+esc(p.category)+'</small><strong>'+esc(p.name)+'</strong><span class="product-card-price">'+money(p.price)+'</span></span></button><div class="product-card-actions"><button type="button" class="mini-action wish-toggle '+(isWish?'selected':'')+'" data-wish="'+p.id+'" aria-label="افزودن به علاقه‌مندی">♡</button><button type="button" class="mini-action cart-toggle" data-cart="'+p.id+'">افزودن به سبد <span>＋</span></button></div></article>'}).join('');
- count.textContent=faNum(list.length)+' محصول';empty.hidden=!!list.length;
+ if(count)count.textContent=faNum(list.length)+' محصول';empty.hidden=!!list.length;
 }
 function persist(){localStorage.setItem('imenDemoCart',JSON.stringify(cart));localStorage.setItem('imenDemoWish',JSON.stringify(wishlist));}
 function updateCart(){
