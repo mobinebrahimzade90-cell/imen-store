@@ -1920,3 +1920,71 @@ main,.main-content,.page-main{background:#f1dcd2}
  .nav-link{min-width:64px;min-height:55px;padding:15px 8px 8px!important;font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.nav-link,.nav-link::before{transition:none!important}}
+
+
+/* بازگشت سربرگ به طراحی ساده و بازطراحی یلدایی گرم و صمیمی */
+.site-header,.brands-page-body .site-header,.shop-page .site-header{
+ height:82px;min-height:82px;background:#fff3e7!important;
+ border-bottom:1px solid #e8c9bd!important;box-shadow:0 4px 18px rgba(83,31,43,.08)!important;
+}
+.nav-wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.nav-links,.brands-page-body .nav-links{
+ display:flex;align-items:center;gap:clamp(16px,3vw,36px)!important;
+ background:transparent!important;border:0!important;overflow:visible!important;
+}
+.nav-link,.brands-page-body .nav-link{
+ display:inline-flex;align-items:center;justify-content:center;position:static;
+ min-width:0;min-height:44px;padding:8px 3px!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ color:#663047!important;text-shadow:none!important;font-size:13px;font-weight:700;
+ transform:none!important;box-shadow:none!important;
+}
+.nav-link::before,.nav-link::after{content:none!important;display:none!important;background:none!important}
+.nav-link:hover,.nav-link.active,.brands-page-body .nav-link:hover,.brands-page-body .nav-link.active{
+ color:#a51f49!important;
+}
+.nav-cta{background:#7f2544!important;color:#fff0df!important;border:0!important}
+.nav-cta span{color:#ffd39d!important}
+html,body{background:#f0d8c8!important;color:#492638!important}
+:root{--yalda-cream:#f5e3d3;--yalda-paper:#f8eadd;--yalda-burgundy:#842342;--yalda-jam:#ad294e;--yalda-red:#d84b58;--yalda-green:#386b45;--yalda-ink:#492638;--yalda-muted:#795d66;--yalda-line:#dfbdb2}
+.hero,.shop-hero{
+ background:
+ radial-gradient(ellipse at 18% 20%,rgba(244,181,125,.22),transparent 36%),
+ radial-gradient(ellipse at 82% 82%,rgba(190,54,78,.28),transparent 42%),
+ linear-gradient(125deg,#54243d 0%,#762742 52%,#3e2639 100%)!important;
+ color:#fff0df!important;
+}
+.hero-copy>p,.shop-hero p{color:#f0d5c8!important}
+.hero h1 em,.section-heading h2 em,.contact-copy h2 em{color:#f5b477!important}
+.eyebrow,.shop-eyebrow{color:#f4c18e!important}
+.btn-primary{background:linear-gradient(135deg,#d14a5d,#9c2449)!important}
+body:not(.brands-page-body) main{background:transparent}
+.section-heading h2,.section-heading h3,.contact-copy h2{color:#632a43!important}
+.section-heading p,.contact-copy>p{color:#795c64!important}
+.feature-card,.service-card,.info-card,.about-card,.brand-card,.product-card,
+.brands-page-body .brand-card{
+ background:linear-gradient(145deg,#f8eadd,#efd2c4)!important;
+ border:1px solid #dfb9aa!important;color:#51283d!important;
+ box-shadow:0 10px 26px rgba(95,34,54,.10)!important;
+}
+.feature-card p,.service-card p,.info-card p,.about-card p,.brand-card p,.product-card p{color:#795d65!important}
+.contact-section{background:linear-gradient(135deg,#e9c2b1,#d99da0 55%,#c77d87)!important}
+.contact-form{background:linear-gradient(145deg,#f8e9dc,#f0d2c4)!important;border-color:#d6a5a3!important}
+.contact-form input,.contact-form textarea{background:#f7e5d8!important;border-color:#d9b2a8!important;color:#492638!important}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:#9a7778!important}
+.detail-icon{background:#f5dfd1!important;color:#a52a4e!important}
+.brands-page-body,.brands-page-body .brands-page,.brands-page-body .brands-section,
+.shop-page,.shop-main{background:#f0d8c8!important;color:#492638!important}
+.brands-page-body .brands-intro h1,.brands-page-body .brand-card h2{color:#842342!important}
+.brands-page-body .brand-card-category{background:#e8c4b8!important;color:#842342!important}
+.shop-toolbar,.brand-filter-wrap,.shop-products-head{background:#f4dfd1!important;border-color:#dcb9ad!important}
+.shop-search{background:#f8eadd!important;border-color:#dcb9ad!important}
+.brand-filter{background:#f2dace!important;border-color:#d7afa7!important;color:#71344b!important}
+.brand-filter.active{background:#842342!important;color:#fff0df!important}
+.product-card .product-visual{background:linear-gradient(145deg,#e8c9bb,#f4dfd0)!important}
+.footer{background:linear-gradient(125deg,#4b2038,#321d30)!important;border-top:4px solid #55764c!important}
+@media(max-width:760px){
+ .site-header,.brands-page-body .site-header,.shop-page .site-header{height:auto;min-height:82px}
+ .nav-links,.brands-page-body .nav-links{gap:12px!important}
+ .nav-link,.brands-page-body .nav-link{min-height:44px;padding:7px 2px!important;font-size:11px}
+}
