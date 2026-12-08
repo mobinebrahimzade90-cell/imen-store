@@ -1988,3 +1988,80 @@ body:not(.brands-page-body) main{background:transparent}
  .nav-links,.brands-page-body .nav-links{gap:12px!important}
  .nav-link,.brands-page-body .nav-link{min-height:44px;padding:7px 2px!important;font-size:11px}
 }
+
+
+/* یلدای گرم و دورهمی؛ بدون شکل انار در منو */
+:root{
+ --yalda-night:#432238;--yalda-wine:#762b46;--yalda-cranberry:#a72d4b;
+ --yalda-rose:#c66b70;--yalda-amber:#d99a55;--yalda-leaf:#456b45;
+ --yalda-back:#ead0bd;--yalda-back-deep:#dfb7a5;--yalda-card:#f1ddcc;
+}
+html,body{background:#e8cdbb!important;color:#492638!important}
+.site-header,.brands-page-body .site-header,.shop-page .site-header{
+ background:linear-gradient(180deg,#f0d9c8,#e8c8b7)!important;
+ border-bottom:1px solid #d5a99d!important;
+ box-shadow:0 5px 18px rgba(67,30,48,.09)!important;
+}
+.nav-links,.brands-page-body .nav-links{gap:clamp(18px,3vw,38px)!important}
+.nav-link,.brands-page-body .nav-link{
+ color:#623047!important;font-weight:700;letter-spacing:0;
+}
+.nav-link:hover,.nav-link.active,.brands-page-body .nav-link:hover,.brands-page-body .nav-link.active{
+ color:#a72d4b!important;
+}
+.nav-link.active{position:relative}
+.nav-link.active::before{
+ content:""!important;display:block!important;position:absolute;inset:auto 0 2px!important;
+ height:2px!important;width:auto!important;border-radius:4px!important;
+ background:#a72d4b!important;transform:none!important;
+}
+.hero,.shop-hero{
+ background:
+ radial-gradient(ellipse at 12% 18%,rgba(226,169,105,.26),transparent 30%),
+ radial-gradient(ellipse at 90% 85%,rgba(174,49,76,.28),transparent 36%),
+ linear-gradient(125deg,#38243a 0%,#633047 48%,#773348 100%)!important;
+ color:#f8e6d5!important;
+}
+.hero h1,.hero h2,.shop-hero h1,.shop-hero h2{color:#fae8d6!important}
+.hero-copy>p,.shop-hero p{color:#e8c9bc!important}
+.hero h1 em,.section-heading h2 em,.contact-copy h2 em{color:#e6ad76!important}
+.eyebrow,.shop-eyebrow{color:#e6b77f!important}
+.hero-feature-card{
+ background:linear-gradient(145deg,#e9cbb5,#d8aa9d)!important;
+ border-color:#c9958f!important;color:#542b40!important;
+}
+body:not(.brands-page-body) main{background:transparent!important}
+section:not(.hero):not(.contact-section){background-color:transparent}
+.section-heading h2,.section-heading h3,.contact-copy h2{color:#57283f!important}
+.section-heading p,.contact-copy>p{color:#795c64!important}
+.feature-card,.service-card,.info-card,.about-card,.brand-card,.product-card,
+.brands-page-body .brand-card{
+ background:linear-gradient(145deg,#f0d9c7,#e6c6b5)!important;
+ border:1px solid #d6ad9f!important;color:#51283d!important;
+ box-shadow:0 9px 24px rgba(76,31,50,.10)!important;
+}
+.feature-card p,.service-card p,.info-card p,.about-card p,.brand-card p,.product-card p{color:#75535f!important}
+.contact-section{
+ background:
+ radial-gradient(ellipse at 5% 12%,rgba(255,215,164,.28),transparent 32%),
+ linear-gradient(130deg,#d9a8a2,#c9848b 54%,#b86b7b)!important;
+}
+.contact-form{
+ background:linear-gradient(145deg,#efd8c5,#e6c1b2)!important;
+ border:1px solid #c99491!important;
+ box-shadow:0 18px 40px rgba(73,27,48,.15)!important;
+}
+.contact-form input,.contact-form textarea{background:#f0d9c8!important;border-color:#cfa49c!important}
+.yalda-pomegranate,.yalda-hafez,.yalda-watermelon{filter:drop-shadow(0 7px 7px rgba(65,24,44,.20))}
+.brands-page-body,.brands-page-body .brands-page,.brands-page-body .brands-section,
+.shop-page,.shop-main{background:#e8cdbb!important}
+.brands-page-body .brand-card-category{background:#dfb9aa!important;color:#762b46!important}
+.shop-toolbar,.brand-filter-wrap,.shop-products-head{background:#ead0bd!important;border-color:#d4a99e!important}
+.shop-search{background:#f0d9c8!important;border-color:#d0a49a!important}
+.brand-filter{background:#e8cbbb!important;border-color:#cfa39b!important}
+.brand-filter.active{background:#762b46!important;color:#f8e6d5!important}
+.product-card .product-visual{background:linear-gradient(145deg,#dcb8a8,#edd5c2)!important}
+.footer{background:linear-gradient(130deg,#382238,#4b263d)!important;border-top:3px solid #54734b!important}
+@media(max-width:760px){
+ .nav-links,.brands-page-body .nav-links{gap:clamp(12px,3vw,20px)!important}
+}
