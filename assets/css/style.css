@@ -1826,3 +1826,97 @@ html,body{background:var(--yalda-cream);color:var(--yalda-ink)}
  .yalda-question-box{padding-bottom:70px!important}
 }
 @media(prefers-reduced-motion:reduce){.nav-link{transition:none!important}}
+
+
+/* بازطراحی یلدایی: منو داخل فرم کامل انار، حذف ظاهر دانه‌ای */
+.site-header{
+ background:linear-gradient(180deg,#f3d9d4 0%,#edc9c5 100%)!important;
+ border-bottom:1px solid #d9a7a9!important;
+ box-shadow:0 6px 20px rgba(89,20,43,.13)!important;
+}
+.nav-links{gap:clamp(7px,1.3vw,16px)!important;align-items:center}
+.nav-link{
+ position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;
+ min-width:76px;min-height:64px;padding:17px 13px 10px!important;
+ color:#fff3e4!important;font-weight:800;font-size:13px;
+ border-radius:0!important;background:transparent!important;
+ text-shadow:0 1px 2px #4b1024a8;
+}
+.nav-link::before{
+ content:"";position:absolute;z-index:-1;inset:0;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 110'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23c63a58'/%3E%3Cstop offset='1' stop-color='%237b1737'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M48 20 38 3 34 22Q20 11 12 20L25 34C8 49 10 76 25 92Q50 112 75 92C90 76 92 49 75 34L88 20Q78 11 66 22L62 3 52 20Z' fill='url(%23g)' stroke='%236d1734' stroke-width='2'/%3E%3Cpath d='M44 21 38 6 50 17 62 6 57 22Z' fill='%233c7448' stroke='%232b5b39' stroke-width='1.5'/%3E%3Cpath d='M28 48Q50 35 72 48' fill='none' stroke='%23f08a91' stroke-width='2' opacity='.55'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:center;background-size:100% 100%;
+ filter:drop-shadow(0 4px 4px rgba(91,16,42,.22));
+ transform:scale(1);transition:transform .18s ease,filter .18s ease;
+}
+.nav-link::after{display:none!important}
+.nav-link:hover,.nav-link.active{color:#fff!important;transform:translateY(-2px)}
+.nav-link:hover::before,.nav-link.active::before{
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 110'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23e34d68'/%3E%3Cstop offset='1' stop-color='%23921b42'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M48 20 38 3 34 22Q20 11 12 20L25 34C8 49 10 76 25 92Q50 112 75 92C90 76 92 49 75 34L88 20Q78 11 66 22L62 3 52 20Z' fill='url(%23g)' stroke='%236d1734' stroke-width='2'/%3E%3Cpath d='M44 21 38 6 50 17 62 6 57 22Z' fill='%234b8651' stroke='%232b5b39' stroke-width='1.5'/%3E%3Cpath d='M28 48Q50 35 72 48' fill='none' stroke='%23ffd1c2' stroke-width='2' opacity='.7'/%3E%3C/svg%3E");
+ filter:drop-shadow(0 7px 7px rgba(91,16,42,.3));
+}
+.nav-cta{background:#7d1b3c!important;color:#fff0e4!important;border:1px solid #68142f!important}
+.nav-cta span{color:#ffd4b6!important}
+
+/* پالت گرم و اناری؛ کاهش سطوح سفید خالص در همه صفحات */
+html,body{background:#f1dcd2!important;color:#482433!important}
+main,.main-content,.page-main{background:#f1dcd2}
+.hero{
+ background:radial-gradient(ellipse at 82% 10%,#a83a55 0%,#72203d 50%,#451b32 100%)!important;
+ color:#fff1df!important;
+}
+.hero h1,.hero h2,.hero-copy,.hero-copy strong{color:#fff1df!important}
+.hero-copy>p{color:#f2d5ce!important}
+.hero h1 em,.section-heading h2 em,.contact-copy h2 em{color:#f4a1a1!important}
+.eyebrow{color:#f3c1a8!important}
+.hero-art .art-ring{border-color:#f6c6b63d!important}
+.hero-feature-card{
+ background:linear-gradient(145deg,#f5ded3,#e9c2bd)!important;
+ border:1px solid #dca4a7!important;color:#57283b!important;
+ box-shadow:0 12px 28px #35122535!important;
+}
+.hero-feature-card small{color:#79505b!important}
+.section-heading h2,.section-heading h3{color:#54253a}
+.section-heading p{color:#795d65}
+.feature-card,.service-card,.info-card,.about-card,.brand-card,.product-card{
+ background:linear-gradient(145deg,#f8e9df,#efd5cf)!important;
+ border-color:#dfb7b3!important;color:#51273a!important;
+ box-shadow:0 8px 22px rgba(91,28,51,.09)!important;
+}
+.feature-card p,.service-card p,.info-card p,.about-card p,.brand-card p,.product-card p{color:#795e66!important}
+.brands-page-body,.brands-page-body .brands-page,.brands-page-body .brands-section{
+ background:#f1dcd2!important;color:#482433!important;
+}
+.brands-page-body .brand-card{
+ background:linear-gradient(145deg,#f8e9df,#ebcfca)!important;
+ border-color:#d9aaa9!important;box-shadow:0 10px 24px #66213a18!important;
+}
+.brands-page-body .brand-card h2{color:#8e1e43!important}
+.shop-page,.shop-main{background:#f1dcd2!important;color:#482433!important}
+.shop-hero{
+ background:radial-gradient(ellipse at 78% 8%,#a83a55,#72203d 58%,#451b32)!important;
+ color:#fff1df!important;
+}
+.shop-hero h1,.shop-hero h2{color:#fff1df!important}
+.shop-hero p{color:#f2d5ce!important}
+.shop-hero-stats span{color:#f1d1c7!important}
+.shop-hero-stats b{color:#ffd2b6!important}
+.shop-toolbar,.brand-filter-wrap,.shop-products-head{
+ background:#f7e7dd!important;border-color:#dfb7b3!important;
+}
+.shop-search{background:#fdf0e6!important;border-color:#d9b3b0!important}
+.shop-search input{background:transparent!important;color:#482433!important}
+.brand-filter{background:#f4e0d8!important;border-color:#d9b1b1!important;color:#71344b!important}
+.brand-filter.active{background:#8e1e43!important;color:#fff!important}
+.product-card{background:linear-gradient(150deg,#f8e9df,#eed5cf)!important}
+.product-card .product-visual{background:linear-gradient(145deg,#ead0c9,#f7e4d8)!important}
+.contact-section{background:linear-gradient(135deg,#e9c5bf,#dba6a8)!important}
+.contact-form{background:linear-gradient(145deg,#fae9dd,#f0d4cc)!important;border-color:#d5a5a7!important}
+.contact-form input,.contact-form textarea{background:#f9e9df!important;border-color:#d9b7b2!important}
+.detail-icon{background:#f4ded5!important}
+.footer{background:linear-gradient(135deg,#501c35,#35182c)!important;border-top:4px solid #39784d!important}
+@media(max-width:760px){
+ .nav-links{gap:3px!important}
+ .nav-link{min-width:64px;min-height:55px;padding:15px 8px 8px!important;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.nav-link,.nav-link::before{transition:none!important}}
