@@ -3102,3 +3102,87 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+
+/* FINAL GLOBAL THEME OVERRIDE — same backgrounds, surfaces and buttons on every page */
+html,body,
+body.brands-page-body,
+body.shop-page,
+body.about-page,
+.brands-page,.brands-section,.shop-main,.shop-hero,.shop-catalog,
+.about-page main,.about-section,.contact-section,
+main,.section,.brands-page-body .brands-page,.brands-page-body .brands-section,
+.shop-page .shop-main,.shop-page .shop-catalog{
+  background-color:var(--imen-bg)!important;
+  color:var(--imen-text)!important;
+}
+body,body.brands-page-body,body.shop-page{
+  background:var(--imen-bg)!important;
+}
+.site-header,.brands-page-body .site-header,.shop-page .site-header,
+.footer,.brands-page-body .footer{
+  background:var(--imen-bg-deep)!important;
+  color:var(--imen-text)!important;
+  border-color:var(--imen-border)!important;
+  box-shadow:0 8px 26px rgba(12,5,11,.2)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.brands-page-body .brands-page{
+  background:var(--imen-bg)!important;
+}
+.brands-page-body .brands-intro h1,
+.brands-intro h1,.brands-intro h2,
+.brands-page-body .brands-intro h1{
+  color:var(--imen-cream)!important;
+}
+.brands-page-body .brands-intro p,
+.brands-intro>p,.brands-page-body .brands-intro>p{
+  color:var(--imen-muted)!important;
+}
+.brand-card,.brands-page-body .brand-card,
+.product-card,.category-card,.advantage,.about-card,
+.contact-form,.filter-panel,.shop-toolbar,.modal-content,
+.brands-page-body .brand-card{
+  background:var(--imen-surface)!important;
+  color:var(--imen-text)!important;
+  border:1px solid var(--imen-border)!important;
+  box-shadow:var(--imen-shadow)!important;
+}
+.brand-card h2,.brand-card h3,
+.brands-page-body .brand-card h2{color:var(--imen-cream)!important}
+.brand-card p,.brands-page-body .brand-card p{color:var(--imen-muted)!important}
+.brand-card-mark,.brands-page-body .brand-card-mark{
+  background:var(--imen-surface-raised)!important;
+  color:var(--imen-cream)!important;
+  border:1px solid var(--imen-border)!important;
+}
+.brand-card-category,.brands-page-body .brand-card-category{
+  background:rgba(201,165,109,.13)!important;
+  color:var(--imen-gold)!important;
+  border:1px solid rgba(201,165,109,.24)!important;
+}
+.brand-card-link,.brands-page-body .brand-card-link,
+.btn,.btn-primary,.submit-btn,.nav-cta,
+.shop-page .filter-clear,.shop-page .brand-filter.active{
+  background:var(--imen-cream)!important;
+  color:var(--imen-bg-deep)!important;
+  border:1px solid var(--imen-cream-soft)!important;
+  box-shadow:0 8px 20px rgba(12,5,11,.18)!important;
+}
+.brand-card-link:hover,.btn:hover,.btn-primary:hover,
+.submit-btn:hover,.nav-cta:hover{
+  background:var(--imen-cream-soft)!important;
+  color:var(--imen-bg-deep)!important;
+}
+.brands-page-body .footer{
+  background:var(--imen-bg-deep)!important;
+  color:var(--imen-text)!important;
+  border-top:1px solid var(--imen-border)!important;
+}
+.brands-page-body .footer-inner>p,.brands-page-body .footer-phone,
+.brands-page-body .copyright{color:var(--imen-muted)!important}
+.brands-page-body .nav-link{color:var(--imen-cream)!important}
+.brands-page-body .nav-link.active{
+  background:var(--imen-cream)!important;color:var(--imen-bg-deep)!important;
+}
