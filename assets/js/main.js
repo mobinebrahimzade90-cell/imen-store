@@ -1,5 +1,9 @@
 const nav=document.querySelector('.nav-links');
 nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.querySelectorAll('a').forEach(link=>link.classList.remove('active'));a.classList.add('active')}));
+
+const navToggle=document.querySelector('.nav-toggle');
+navToggle?.addEventListener('click',()=>{const open=navToggle.getAttribute('aria-expanded')!=='true';navToggle.setAttribute('aria-expanded',String(open));nav?.classList.toggle('is-open',open);});
+nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav?.classList.remove('is-open');navToggle?.setAttribute('aria-expanded','false')}));
 const form=document.getElementById('contactForm');const feedback=document.getElementById('formFeedback');form?.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const data=new FormData(form);const name=String(data.get('name')).trim();const phone=String(data.get('phone')).trim();const message=String(data.get('message')).trim();const subject=encodeURIComponent('درخواست مشاوره از وب‌سایت ایمن');const body=encodeURIComponent('نام: '+name+'\nشماره تماس: '+phone+'\nپیام: '+message);feedback.className='form-feedback';feedback.textContent='در حال آماده‌سازی پیام شما…';window.location.href='mailto:imenstore083@gmail.com?subject='+subject+'&body='+body;setTimeout(()=>{feedback.textContent='برنامه ایمیل شما برای ارسال پیام باز شد. در صورت باز نشدن، مستقیماً با ایمیل یا شماره تماس سایت ارتباط بگیرید.';form.reset()},700)});
 
 /* IMEN STORE — searchable demo catalog, product viewer, wishlist and cart */
