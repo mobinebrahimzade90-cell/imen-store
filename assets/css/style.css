@@ -3186,3 +3186,139 @@ body,body.brands-page-body,body.shop-page{
 .brands-page-body .nav-link.active{
   background:var(--imen-cream)!important;color:var(--imen-bg-deep)!important;
 }
+
+
+
+/* IMEN FRONTEND AUDIT — authoritative shared design tokens and component states */
+:root{
+  --imen-bg:#281923;
+  --imen-bg-deep:#21131d;
+  --imen-surface:#382536;
+  --imen-surface-raised:#463044;
+  --imen-cream:#f6ead8;
+  --imen-cream-soft:#ead9c5;
+  --imen-text:#f8efe5;
+  --imen-muted:#cbb9c2;
+  --imen-gold:#c9a56d;
+  --imen-border:rgba(235,215,193,.16);
+  --imen-shadow:0 14px 36px rgba(13,5,12,.2);
+  color-scheme:dark;
+}
+html{background:var(--imen-bg)!important;color-scheme:dark;scroll-padding-top:18px}
+html,body,body.brands-page-body,body.shop-page,body.about-page,
+body>main,main,.brands-page,.brands-section,.shop-main,.shop-hero,
+.shop-catalog,.about-page main,.section,.advantages,.status-strip,
+.contact-section{
+  background-color:var(--imen-bg)!important;
+  color:var(--imen-text)!important;
+}
+body{
+  min-height:100vh;
+  background:radial-gradient(ellipse at 12% 8%,rgba(113,64,91,.18),transparent 38%),var(--imen-bg)!important;
+  color:var(--imen-text)!important;
+}
+.site-header,.site-header .topline,.site-header .nav-wrap,
+.footer,.brands-page-body .footer{
+  background:var(--imen-bg-deep)!important;
+  color:var(--imen-text)!important;
+  border-color:var(--imen-border)!important;
+}
+.site-header{
+  border-bottom:1px solid var(--imen-gold)!important;
+  box-shadow:0 8px 26px rgba(12,5,11,.24)!important;
+}
+.site-header .topline{border-bottom:1px solid var(--imen-border)!important}
+.site-header .topline-company,.site-header .brand-copy strong{color:var(--imen-cream)!important}
+.site-header .topline-phone,.site-header .brand-copy small{color:var(--imen-muted)!important}
+.site-header .nav-link{
+  background:rgba(246,234,216,.07)!important;
+  color:var(--imen-cream)!important;
+  border:1px solid var(--imen-border)!important;
+}
+.site-header .nav-link:hover{background:rgba(246,234,216,.14)!important;color:#fff!important}
+.site-header .nav-link.active{
+  background:var(--imen-cream)!important;
+  color:var(--imen-bg-deep)!important;
+  border-color:var(--imen-gold)!important;
+}
+.hero,.home-hero,.page-hero,.brands-hero,.shop-hero,.about-hero{
+  background:var(--imen-bg)!important;color:var(--imen-text)!important;
+}
+.hero h1,.hero h2,.section-heading h2,.page-title,.section-title,
+.brands-intro h1,.brands-intro h2{color:var(--imen-cream)!important}
+.hero h1 em,.section-heading h2 em,.contact-copy h2 em,
+.eyebrow,.shop-eyebrow{color:var(--imen-gold)!important}
+.hero-copy>p,.section-heading>p,.section-description,.page-intro,
+.brands-intro>p,.contact-copy>p{color:var(--imen-muted)!important}
+.category-card,.advantage,.brand-card,.product-card,.equipment-card,
+.about-card,.contact-form,.filter-panel,.shop-toolbar,.modal-content,
+.shop-products-head,.brand-filter-wrap{
+  background:var(--imen-surface)!important;
+  color:var(--imen-text)!important;
+  border:1px solid var(--imen-border)!important;
+  box-shadow:var(--imen-shadow)!important;
+}
+.category-red,.category-dark,.category-light{
+  background:var(--imen-surface)!important;
+  color:var(--imen-text)!important;
+  border:1px solid var(--imen-border)!important;
+}
+.category-card h3,.advantage h3,.brand-card h2,.brand-card h3,
+.product-card strong,.product-card h3,.equipment-card h3{color:var(--imen-cream)!important}
+.category-card p,.advantage p,.brand-card p,.product-card p,
+.equipment-card p,.brand-card-number,.brand-card-category{color:var(--imen-muted)}
+.brand-card-mark{background:var(--imen-surface-raised)!important;color:var(--imen-cream)!important;border-color:var(--imen-border)!important}
+.brand-card-category{background:rgba(201,165,109,.13)!important;color:var(--imen-gold)!important;border:1px solid rgba(201,165,109,.24)!important}
+.status-strip{border-color:var(--imen-border)!important}
+.status-inner,.status-strip p,.status-strip span{color:var(--imen-muted)!important}
+.contact-section{background:var(--imen-bg-deep)!important}
+.contact-form input,.contact-form textarea,.shop-page input,.shop-page select{
+  background:var(--imen-bg-deep)!important;color:var(--imen-cream)!important;
+  border-color:var(--imen-border)!important;
+}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:var(--imen-muted)!important}
+.contact-form input:focus,.contact-form textarea:focus,.shop-page input:focus{
+  border-color:var(--imen-gold)!important;box-shadow:0 0 0 3px rgba(201,165,109,.16)!important;
+}
+.btn,.btn-primary,.submit-btn,.nav-cta,.brand-card-link,
+.shop-page .filter-clear,.shop-page .brand-filter.active,
+.shop-action-btn,.mini-action,.floating-cart,.cart-contact-link,
+.gallery-arrow,.modal-close,.cart-head button,.cart-qty button{
+  background:var(--imen-cream)!important;color:var(--imen-bg-deep)!important;
+  border:1px solid var(--imen-cream-soft)!important;
+  box-shadow:0 8px 20px rgba(12,5,11,.18)!important;
+}
+.btn:hover,.btn-primary:hover,.submit-btn:hover,.nav-cta:hover,
+.brand-card-link:hover,.shop-action-btn:hover,.mini-action:hover,
+.floating-cart:hover,.cart-contact-link:hover{
+  background:var(--imen-cream-soft)!important;color:var(--imen-bg-deep)!important;
+}
+.shop-page .brand-filter:not(.active){
+  background:var(--imen-surface-raised)!important;color:var(--imen-cream)!important;
+  border:1px solid var(--imen-border)!important;
+}
+.text-link,.footer a{color:var(--imen-cream)!important}
+.text-link span,.eyebrow-line{color:var(--imen-gold)!important;background:var(--imen-gold)!important}
+.footer{background:var(--imen-bg-deep)!important;color:var(--imen-cream)!important;border-top:1px solid var(--imen-border)!important}
+.footer p,.footer small,.footer .copyright{color:var(--imen-muted)!important}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:2px solid var(--imen-gold)!important;outline-offset:3px!important;
+}
+@media(max-width:760px){
+  .site-header .topline-note{display:none!important}
+  .site-header .topline-inner,.site-header .nav-wrap{width:calc(100% - 28px)!important}
+  .site-header .nav-link{font-size:clamp(9px,2.7vw,11px)!important;padding-inline:3px!important}
+  .brands-intro{gap:20px!important}
+  .brand-card{grid-template-columns:58px minmax(0,1fr)!important;gap:14px!important}
+  .brand-card-link{grid-column:1/-1!important;justify-self:start!important}
+  .shop-products-head{align-items:flex-start!important;gap:12px!important;flex-wrap:wrap!important}
+}
+@media(max-width:390px){
+  .container{width:calc(100% - 28px)!important}
+  .site-header .brand-copy small{max-width:118px!important;white-space:normal!important}
+  .site-header .nav-wrap{gap:7px!important}
+  .site-header .nav-link{font-size:9px!important;min-height:34px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
