@@ -2702,3 +2702,153 @@ p{line-height:2.2}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* MOBILE HEADER REPAIR — one compact row, no misplaced contact CTA */
+@media (max-width: 760px) {
+  .site-header {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 0 7px !important;
+    overflow: visible !important;
+  }
+  .site-header .topline {
+    width: calc(100% - 24px) !important;
+    min-height: 0 !important;
+    margin: 0 auto !important;
+    border-radius: 0 0 13px 13px !important;
+  }
+  .site-header .topline-inner {
+    min-height: 34px !important;
+    padding: 4px 12px !important;
+    gap: 8px !important;
+  }
+  .site-header .topline-company,
+  .site-header .topline-phone {
+    display: inline-flex !important;
+    align-items: center !important;
+    font-size: 9px !important;
+    line-height: 1.5 !important;
+    white-space: nowrap !important;
+  }
+  .site-header .topline-note { display: none !important; }
+  .site-header .topline-phone { margin-inline-start: auto !important; }
+
+  .site-header .nav-wrap {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 44px !important;
+    grid-template-rows: 1fr auto !important;
+    align-items: center !important;
+    width: calc(100% - 24px) !important;
+    min-height: 82px !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    padding: 11px 15px !important;
+    gap: 0 10px !important;
+    flex-wrap: nowrap !important;
+    position: relative !important;
+    isolation: isolate !important;
+  }
+  .site-header .nav-wrap:before {
+    inset: 3px 0 0 !important;
+    border-radius: 54px 54px 17px 17px / 34px 34px 17px 17px !important;
+  }
+  .site-header .brand {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    justify-self: start !important;
+    min-width: 0 !important;
+    width: auto !important;
+    gap: 8px !important;
+    margin: 0 !important;
+  }
+  .site-header .brand-mark {
+    width: 42px !important;
+    height: 42px !important;
+    flex: 0 0 42px !important;
+  }
+  .site-header .brand-mark svg { width: 32px !important; height: 32px !important; }
+  .site-header .brand-copy strong { font-size: 24px !important; line-height: 1.25 !important; }
+  .site-header .brand-copy small {
+    display: block !important;
+    max-width: 150px !important;
+    font-size: 8px !important;
+    line-height: 1.6 !important;
+  }
+  .site-header .brand-pomegranate { display: none !important; }
+
+  /* The red contact button belongs in page content, never in the mobile header. */
+  .site-header .nav-cta { display: none !important; }
+
+  .site-header .nav-toggle {
+    display: flex !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    justify-self: end !important;
+    align-self: center !important;
+    order: initial !important;
+    width: 42px !important;
+    height: 42px !important;
+    margin: 0 !important;
+    padding: 10px !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    border: 1px solid rgba(100,40,63,.28) !important;
+    border-radius: 13px 13px 5px 13px !important;
+    background: #fffaf2 !important;
+    box-shadow: 0 5px 14px rgba(67,31,48,.08) !important;
+  }
+  .site-header .nav-toggle span {
+    display: block !important;
+    width: 19px !important;
+    height: 2px !important;
+    margin: 0 auto !important;
+    background: #64283f !important;
+  }
+
+  .site-header .nav-links,
+  .site-header .nav-links.is-open {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    display: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 10px 0 0 !important;
+    padding: 10px 0 0 !important;
+    border-top: 1px solid rgba(189,148,95,.35) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    gap: 7px !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+  .site-header .nav-links.is-open {
+    display: flex !important;
+  }
+  .site-header .nav-link {
+    display: inline-flex !important;
+    flex: 1 1 0 !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    min-height: 35px !important;
+    padding: 6px 3px !important;
+    border-radius: 9px !important;
+    background: rgba(100,40,63,.055) !important;
+    color: #64283f !important;
+    font-size: 10px !important;
+    white-space: nowrap !important;
+  }
+  .site-header .nav-link.active {
+    background: #64283f !important;
+    color: #fff !important;
+    box-shadow: none !important;
+  }
+  .site-header .header-ornament { height: 3px !important; margin-top: 0 !important; }
+}
+@media (max-width: 390px) {
+  .site-header .nav-wrap { min-height: 76px !important; padding: 9px 12px !important; }
+  .site-header .brand-copy small { max-width: 125px !important; font-size: 7px !important; }
+  .site-header .brand-copy strong { font-size: 22px !important; }
+}
