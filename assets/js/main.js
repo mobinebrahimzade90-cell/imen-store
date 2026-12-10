@@ -2,8 +2,8 @@ const nav=document.querySelector('.nav-links');
 nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.querySelectorAll('a').forEach(link=>link.classList.remove('active'));a.classList.add('active')}));
 
 const navToggle=document.querySelector('.nav-toggle');
-navToggle?.addEventListener('click',()=>{const open=navToggle.getAttribute('aria-expanded')!=='true';navToggle.setAttribute('aria-expanded',String(open));nav?.classList.toggle('is-open',open);});
-nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav?.classList.remove('is-open');navToggle?.setAttribute('aria-expanded','false')}));
+navToggle?.addEventListener('click',()=>{const open=navToggle.getAttribute('aria-expanded')!=='true';navToggle.setAttribute('aria-expanded',String(open));navToggle.setAttribute('aria-label',open?'بستن منو':'باز کردن منو');nav?.classList.toggle('is-open',open);});
+nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav?.classList.remove('is-open');navToggle?.setAttribute('aria-expanded','false');navToggle?.setAttribute('aria-label','باز کردن منو')}));
 const form=document.getElementById('contactForm');const feedback=document.getElementById('formFeedback');form?.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const data=new FormData(form);const name=String(data.get('name')).trim();const phone=String(data.get('phone')).trim();const message=String(data.get('message')).trim();const subject=encodeURIComponent('درخواست مشاوره از وب‌سایت ایمن');const body=encodeURIComponent('نام: '+name+'\nشماره تماس: '+phone+'\nپیام: '+message);feedback.className='form-feedback';feedback.textContent='در حال آماده‌سازی پیام شما…';window.location.href='mailto:imenstore083@gmail.com?subject='+subject+'&body='+body;setTimeout(()=>{feedback.textContent='برنامه ایمیل شما برای ارسال پیام باز شد. در صورت باز نشدن، مستقیماً با ایمیل یا شماره تماس سایت ارتباط بگیرید.';form.reset()},700)});
 
 /* IMEN STORE — searchable demo catalog, product viewer, wishlist and cart */
@@ -92,6 +92,6 @@ document.getElementById('galleryDots').addEventListener('click',e=>{const b=e.ta
 modal.addEventListener('click',e=>{if(e.target.matches('[data-close-modal]'))closeModal();});
 document.getElementById('openCart').addEventListener('click',openCart);document.getElementById('cartDrawer').addEventListener('click',e=>{if(e.target.matches('[data-close-cart]'))closeCart();});
 document.getElementById('cartItems').addEventListener('click',e=>{const q=e.target.closest('[data-qty]'),r=e.target.closest('[data-remove]');if(q){const x=cart.find(x=>x.id===q.dataset.qty);x.qty+=Number(q.dataset.delta);if(x.qty<1)cart=cart.filter(y=>y.id!==x.id);}if(r)cart=cart.filter(x=>x.id!==r.dataset.remove);persist();updateCart();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeCart();if(nav?.classList.contains('is-open')){nav.classList.remove('is-open');navToggle?.setAttribute('aria-expanded','false');navToggle?.focus();}}if(modal.classList.contains('open')&&e.key==='ArrowRight'){slide=(slide+1)%3;renderGallery();}if(modal.classList.contains('open')&&e.key==='ArrowLeft'){slide=(slide+2)%3;renderGallery();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeCart();if(nav?.classList.contains('is-open')){nav.classList.remove('is-open');navToggle?.setAttribute('aria-expanded','false');navToggle?.setAttribute('aria-label','باز کردن منو');navToggle?.focus();}}if(modal.classList.contains('open')&&e.key==='ArrowRight'){slide=(slide+1)%3;renderGallery();}if(modal.classList.contains('open')&&e.key==='ArrowLeft'){slide=(slide+2)%3;renderGallery();}});
 render();updateCart();
 })();
