@@ -11,13 +11,6 @@
 </head>
 <body class="shop-page">
 <header class="site-header" dir="rtl">
-  <div class="topline">
-    <div class="container topline-inner">
-      <span class="topline-company">کویران تجارت ایمن آریا</span>
-      <span class="topline-note"><i></i> همراه مطمئن ایمنی در پروژه‌های شما</span>
-      <a class="topline-phone" href="tel:03155584114" dir="ltr">031-55584114</a>
-    </div>
-  </div>
   <div class="container nav-wrap">
     <a class="brand" href="index.html" aria-label="ایمن، صفحه خانه">
       <span class="brand-mark" aria-hidden="true">
@@ -40,7 +33,7 @@
     <nav class="nav-links" id="primaryNav" aria-label="منوی اصلی">
       <a class="nav-link " href="index.html">خانه</a>
       <a class="nav-link " href="brands.html">برندها</a>
-      <a class="nav-link active" href="shop.html">تجهیزات</a>
+      <a class="nav-link active" aria-current="page" href="shop.html">تجهیزات</a>
       <a class="nav-link " href="about.html">درباره ما</a>
     </nav>
     </div>
@@ -63,9 +56,9 @@
 </main>
 <footer class="footer"><div class="container footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark">ا</span><span>ایمن<small>تجهیزات ایمنی و آتش‌نشانی</small></span></a><p>امنیت، با انتخاب آگاهانه آغاز می‌شود.</p><a class="footer-phone" href="tel:03155584114">031-55584114</a><span class="copyright">© ایمن — تمامی حقوق محفوظ است.</span></div></footer>
 <button class="floating-cart" id="openCart" type="button" aria-label="مشاهده سبد خرید"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg><span>سبد خرید</span><b id="cartCount">۰</b></button>
-<div class="product-modal" id="productModal" aria-hidden="true"><div class="modal-backdrop" data-close-modal></div><section class="product-modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+<div class="product-modal" id="productModal" aria-hidden="true" inert><div class="modal-backdrop" data-close-modal></div><section class="product-modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
 <button class="modal-close" type="button" data-close-modal aria-label="بستن">×</button><div class="modal-gallery"><div class="modal-main-image" id="modalMainImage"></div><button class="gallery-arrow gallery-next" id="galleryNext" type="button" aria-label="تصویر بعدی">‹</button><button class="gallery-arrow gallery-prev" id="galleryPrev" type="button" aria-label="تصویر قبلی">›</button><div class="gallery-dots" id="galleryDots"></div></div>
 <div class="modal-product-info"><span class="modal-brand" id="modalBrand"></span><h2 id="modalProductTitle"></h2><p class="modal-description" id="modalDescription"></p><div class="modal-specs" id="modalSpecs"></div><div class="modal-price-row"><div><small>قیمت نمونه</small><strong id="modalPrice"></strong></div><span class="demo-price-tag">آزمایشی</span></div><div class="modal-actions"><button class="shop-action-btn add-cart" id="modalAddCart" type="button">افزودن به سبد خرید</button><button class="shop-action-btn add-wish" id="modalAddWish" type="button">♡ علاقه‌مندی</button></div></div>
 </section></div>
-<aside class="cart-drawer" id="cartDrawer" aria-hidden="true"><div class="cart-backdrop" data-close-cart></div><section class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="cart-head"><div><small>YOUR CART</small><h2 id="cartTitle">سبد خرید</h2></div><button type="button" data-close-cart aria-label="بستن سبد">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-total"><span>جمع کل نمونه</span><b id="cartTotal">۰ تومان</b></div><p class="cart-demo-note">این سبد خرید نمایشی است و هنوز به درگاه پرداخت یا ثبت سفارش متصل نیست.</p><a class="cart-contact-link" href="index.html#contact">استعلام و ثبت سفارش با مشاوره <span>←</span></a></section></aside>
-<script src="assets/js/main.js?v=imen-frontend-audit-20261211-r2" defer></script></body></html>
+<aside class="cart-drawer" id="cartDrawer" aria-hidden="true" inert><div class="cart-backdrop" data-close-cart></div><section class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="cart-head"><div><small>YOUR CART</small><h2 id="cartTitle">سبد خرید</h2></div><button type="button" data-close-cart aria-label="بستن سبد">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-total"><span>جمع کل نمونه</span><b id="cartTotal">۰ تومان</b></div><p class="cart-demo-note">این سبد خرید نمایشی است و هنوز به درگاه پرداخت یا ثبت سفارش متصل نیست.</p><a class="cart-contact-link" href="index.html#contact">استعلام و ثبت سفارش با مشاوره <span>←</span></a></section></aside>
+<script src="assets/js/main.js?v=imen-frontend-audit-20261211-r3" defer></script></body></html>
