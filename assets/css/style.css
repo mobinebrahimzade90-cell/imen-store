@@ -3215,12 +3215,11 @@ body{
   .site-header .nav-wrap{gap:7px!important}
   .site-header .nav-link{font-size:9px!important;min-height:34px!important}
 }
-@media(prefers-reduced-motion:reduce){
-}
+
 
 
 /* Final responsive navigation and shared theme polish */
-:root{--imen-bg:#281923;--imen-bg-deep:#21131d;--imen-surface:#382536;--imen-surface-raised:#463044;--imen-cream:#f6ead8;--imen-text:#f8efe5;--imen-muted:#cbb9c2;--imen-gold:#c9a56d}
+
 html,body{background-color:var(--imen-bg)!important;color:var(--imen-text)}
 .site-header{background:var(--imen-bg-deep)!important}
 .site-header .nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:clamp(14px,3vw,34px);padding-block:12px}
