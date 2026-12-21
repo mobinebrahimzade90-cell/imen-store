@@ -19,7 +19,12 @@ function safe(s=''){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt
 function like(id){let x=items.find(a=>a.id===id);x.likes++;persist();draw()}function comment(id){let x=items.find(a=>a.id===id),v=prompt('دیدگاه شما؟');if(v){x.comments.push({name:profile?.name||'عضو خانواده',text:v});persist();alert('دیدگاه ذخیره شد')}}
 function del(id){if(confirm('خاطره حذف شود؟')){items=items.filter(x=>x.id!==id);persist();draw()}}
 function zoom(id){let x=items.find(a=>a.id===id);let w=window.open();w.document.write('<title>'+safe(x.title)+'</title><body dir="rtl" style="background:#050a16;color:#fff;text-align:center;font-family:tahoma;padding:20px"><h2>'+safe(x.title)+'</h2><img style="max-width:95%;max-height:75vh" src="'+x.photos[0]+'"><p>'+safe(x.text)+'</p><p>'+safe(x.role)+' · '+safe(x.name)+' · '+safe(x.date)+'</p></body>')}
-let bookIndex=-1;
+let bookIndex=-1,holdTimer=null;
+const bookPageEl=document.getElementById("bookPage"),holdDeleteEl=document.getElementById("holdDelete");
+bookPageEl.addEventListener("pointerdown",()=>{holdDeleteEl.classList.remove("show");holdTimer=setTimeout(()=>{if(bookIndex>=0)holdDeleteEl.classList.add("show")},650)});
+["pointerup","pointerleave","pointercancel"].forEach(ev=>bookPageEl.addEventListener(ev,()=>clearTimeout(holdTimer)));
+bookPageEl.addEventListener("contextmenu",e=>e.preventDefault());
+function deleteBookMemory(){if(bookIndex<0)return;let item=items[bookIndex];if(confirm("خاطره «"+(item.title||"خاطره‌ی ما")+"» حذف شود؟")){items.splice(bookIndex,1);persist();bookIndex=Math.min(bookIndex,items.length-1);renderBook()}holdDeleteEl.classList.remove("show")}
 function book(){bookView.classList.add("show");bookView.classList.remove("opening");void bookView.offsetWidth;bookView.classList.add("opening");bookIndex=-1;renderBook();document.body.style.overflow="hidden"}
 function closeBook(){bookView.classList.remove("show");holdDeleteEl.classList.remove("show");document.body.style.overflow=""}
 function renderBook(){let leaf=document.getElementById("bookLeaf"),page=document.getElementById("bookPage"),count=document.getElementById("bookCount");leaf.classList.remove("turn");if(bookIndex<0){page.innerHTML="<div class='book-cover'><h2>آلبوم خاطرات خانواده</h2><p>برای ورق زدن، صفحه بعد را بزنید</p>❦ ✧ ❦</div>";count.textContent="جلد کتاب";return}let x=items[bookIndex];page.innerHTML="<h2>"+safe(x.title||"خاطره‌ی ما")+"</h2>"+(x.photos[0]?"<img src='"+x.photos[0]+"'>":"")+"<p>"+safe(x.text)+"</p><p>"+safe(x.name)+" · "+safe(x.role)+"</p><small>"+safe(x.date)+"</small>";count.textContent="صفحه "+(bookIndex+1)+" از "+items.length;leaf.classList.add("turn");setTimeout(()=>leaf.classList.remove("turn"),650)}
